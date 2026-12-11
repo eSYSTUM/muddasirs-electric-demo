@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muddasir's Electric, Sanitary &amp; Hardware Store | Farooqia Market, F-7 Islamabad</title>
+<meta name="description" content="Electrical goods, sanitary ware, hardware and tools under one roof at Farooqia Market, F-7 Islamabad. Open daily 9:00 AM to 9:30 PM. Order or ask on WhatsApp: 0342 6008700.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#0E3B26; --green-2:#14532D; --deep:#0A2A1B;
+    --brass:#C79A32; --brass-2:#E0AC45;
+    --paper:#FAF7F0; --ink:#17251D; --muted:#5C6B60; --line:#E6E0D2;
+    --wa:#1FA855;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{text-decoration:none;color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* Top bar */
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(10,42,27,.96);backdrop-filter:blur(8px);color:#fff}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand-mark{flex:none;width:38px;height:38px;border-radius:10px;background:linear-gradient(140deg,var(--brass-2),var(--brass));display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--deep);font-size:19px}
+  .brand-name{font-weight:800;font-size:16px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-sub{font-size:11.5px;color:rgba(255,255,255,.72);font-weight:500}
+  .top-actions{display:flex;gap:8px;flex:none}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font-weight:700;transition:transform .15s ease,box-shadow .15s ease}
+  .btn:active{transform:scale(.98)}
+  .btn-wa{background:var(--wa);color:#fff;padding:10px 18px;font-size:14px;box-shadow:0 6px 18px rgba(31,168,85,.35)}
+  .btn-call{border:1px solid rgba(255,255,255,.4);color:#fff;padding:10px 16px;font-size:14px}
+  @media(max-width:560px){.btn-call{display:none}.brand-sub{display:none}}
+
+  /* Hero */
+  .hero{position:relative;color:#fff;overflow:hidden;background:var(--deep)}
+  .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+  .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,42,27,.42) 0%,rgba(10,42,27,.18) 38%,rgba(10,42,27,.88) 82%,var(--deep) 100%)}
+  .hero-inner{position:relative;padding:118px 0 44px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:600;letter-spacing:.02em}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 4px rgba(74,222,128,.25)}
+  h1{font-size:clamp(32px,7.2vw,56px);line-height:1.08;font-weight:800;letter-spacing:-.01em;margin-top:18px;max-width:720px}
+  h1 .gold{color:var(--brass-2)}
+  .hero-sub{margin-top:14px;font-size:clamp(15px,2.6vw,18px);line-height:1.6;color:rgba(255,255,255,.88);max-width:560px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn-wa-lg{background:var(--wa);color:#fff;padding:15px 26px;font-size:16px;box-shadow:0 10px 26px rgba(31,168,85,.4)}
+  .btn-ghost{border:1.5px solid rgba(255,255,255,.55);color:#fff;padding:15px 24px;font-size:16px;background:rgba(255,255,255,.06)}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.85)}
+  .hero-meta span{display:inline-flex;align-items:center;gap:7px}
+  .hero-meta svg{flex:none}
+
+  /* Sections */
+  section{padding:56px 0}
+  .sec-eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+  h2{font-size:clamp(24px,4.6vw,34px);font-weight:800;line-height:1.15;margin-top:8px;color:var(--green)}
+  .sec-sub{margin-top:10px;color:var(--muted);font-size:15.5px;line-height:1.65;max-width:620px}
+
+  .cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+  @media(min-width:820px){.cat-grid{grid-template-columns:repeat(4,1fr)}}
+  .cat-card{position:relative;border-radius:20px;overflow:hidden;min-height:230px;display:flex;align-items:flex-end;color:#fff;box-shadow:0 12px 30px rgba(14,59,38,.16)}
+  .cat-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .cat-card .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,42,27,0) 34%,rgba(10,42,27,.9) 100%)}
+  .cat-body{position:relative;padding:18px}
+  .cat-body h3{font-size:18px;font-weight:800}
+  .cat-body p{font-size:13px;line-height:1.55;color:rgba(255,255,255,.85);margin-top:5px}
+  .cat-more{background:linear-gradient(155deg,var(--green-2),var(--deep));align-items:flex-start}
+  .cat-more .cat-body{padding:20px}
+  .cat-more ul{list-style:none;margin-top:12px;display:grid;gap:8px;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.92)}
+  .cat-more li{display:flex;gap:8px;align-items:center}
+  .cat-more li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brass-2);flex:none}
+
+  .counter{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .counter-grid{display:grid;gap:26px;margin-top:30px}
+  @media(min-width:820px){.counter-grid{grid-template-columns:repeat(3,1fr)}}
+  .counter-col h3{font-size:16px;font-weight:800;color:var(--green);display:flex;align-items:center;gap:9px}
+  .counter-col h3 .tick{width:24px;height:24px;border-radius:8px;background:rgba(199,154,50,.16);display:inline-flex;align-items:center;justify-content:center;color:var(--brass)}
+  .counter-col ul{list-style:none;margin-top:14px;display:grid;gap:10px}
+  .counter-col li{font-size:14.5px;color:#33413A;display:flex;gap:9px;line-height:1.5}
+  .counter-col li::before{content:"✓";color:var(--wa);font-weight:800;flex:none}
+  .counter-note{margin-top:30px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+  .counter-note p{font-size:15px;font-weight:600;color:var(--green)}
+  .counter-note p span{display:block;font-size:13.5px;font-weight:500;color:var(--muted);margin-top:3px}
+
+  .why-grid{display:grid;gap:16px;margin-top:30px}
+  @media(min-width:820px){.why-grid{grid-template-columns:repeat(4,1fr)}}
+  @media(max-width:819px){.why-grid{grid-template-columns:1fr 1fr}}
+  .why-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 20px}
+  .why-icon{width:46px;height:46px;border-radius:14px;background:linear-gradient(140deg,var(--green-2),var(--green));display:flex;align-items:center;justify-content:center;color:var(--brass-2)}
+  .why-card h3{font-size:16px;font-weight:800;margin-top:14px;color:var(--green)}
+  .why-card p{font-size:13.5px;line-height:1.6;color:var(--muted);margin-top:6px}
+
+  .visit{background:linear-gradient(160deg,var(--green) 0%,var(--deep) 100%);color:#fff}
+  .visit h2{color:#fff}
+  .visit .sec-sub{color:rgba(255,255,255,.8)}
+  .visit-grid{display:grid;gap:16px;margin-top:30px}
+  @media(min-width:820px){.visit-grid{grid-template-columns:repeat(3,1fr)}}
+  .visit-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:22px}
+  .visit-card .label{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-2)}
+  .visit-card .value{font-size:17px;font-weight:700;line-height:1.5;margin-top:9px}
+  .visit-card .hint{font-size:13.5px;color:rgba(255,255,255,.75);margin-top:5px;line-height:1.55}
+  .visit-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+  footer{background:var(--deep);color:rgba(255,255,255,.72);padding:34px 0 110px;font-size:13.5px;line-height:1.7}
+  @media(min-width:820px){footer{padding-bottom:40px}}
+  footer .foot-name{color:#fff;font-weight:800;font-size:16px}
+  footer a{color:var(--brass-2);font-weight:600}
+  .sample-note{margin-top:18px;border-top:1px solid rgba(255,255,255,.14);padding-top:16px;font-size:12.5px;color:rgba(255,255,255,.55)}
+
+  .sticky-wa{position:fixed;left:14px;right:14px;bottom:14px;z-index:60;display:flex;gap:10px}
+  @media(min-width:820px){.sticky-wa{display:none}}
+  .sticky-wa .btn-wa{flex:1;padding:16px;font-size:16px;border-radius:16px}
+  .sticky-wa .btn-call2{flex:none;width:56px;border-radius:16px;background:#fff;color:var(--green);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(14,59,38,.22)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <div class="brand-mark">M</div>
+      <div>
+        <div class="brand-name">Muddasir's Electric</div>
+        <div class="brand-sub">Sanitary &amp; Hardware Store, F-7</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a class="btn btn-call" href="tel:+923426008700">Call the shop</a>
+      <a class="btn btn-wa" href="https://wa.me/923426008700?text=Assalamualaikum%2C%20I%20need%20some%20items%20from%20your%20shop." target="_blank" rel="noopener">WhatsApp us</a>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <img class="hero-img" src="hero.webp" alt="Inside a well stocked electric, sanitary and hardware store">
+  <div class="hero-shade"></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow"><span class="dot"></span> Farooqia Market, F-7 Islamabad</span>
+    <h1>Electric, sanitary &amp; hardware, <span class="gold">all under one roof.</span></h1>
+    <p class="hero-sub">From a single bulb to a full bathroom fitting, Muddasir's has what your home, shop or site needs. Send your list on WhatsApp and we will have it ready at the counter.</p>
+    <div class="hero-cta">
+      <a class="btn btn-wa-lg" href="https://wa.me/923426008700?text=Assalamualaikum%2C%20I%20need%20some%20items%20from%20your%20shop." target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.17c-.25-.13-1.47-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.37-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
+        Order on WhatsApp
+      </a>
+      <a class="btn btn-ghost" href="#visit">Visit the shop</a>
+    </div>
+    <div class="hero-meta">
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E0AC45" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Open daily, 9:00 AM to 9:30 PM</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E0AC45" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> Shop 4, Mehmood Plaza, Farooqia Market</span>
+    </div>
+  </div>
+</div>
+
+<section id="categories">
+  <div class="wrap">
+    <p class="sec-eyebrow">What we stock</p>
+    <h2>Everything for the job, in one visit</h2>
+    <p class="sec-sub">Electricians, plumbers, contractors and homeowners all shop the same counter. If you are not sure which part you need, bring the old one or send us a photo on WhatsApp.</p>
+    <div class="cat-grid">
+      <div class="cat-card">
+        <img src="electrical.webp" alt="Electrical wire, switches, sockets and LED bulbs">
+        <div class="shade"></div>
+        <div class="cat-body">
+          <h3>Electrical goods</h3>
+          <p>Wire and cable, switches and sockets, LED lighting, fans, breakers and fittings.</p>
+        </div>
+      </div>
+      <div class="cat-card">
+        <img src="sanitary.webp" alt="Chrome faucet, shower and sanitary ware">
+        <div class="shade"></div>
+        <div class="cat-body">
+          <h3>Sanitary ware</h3>
+          <p>Faucets, showers, basins, commodes, pipes and every fitting in between.</p>
+        </div>
+      </div>
+      <div class="cat-card">
+        <img src="hardware.webp" alt="Drill, door handles, hinges and hand tools">
+        <div class="shade"></div>
+        <div class="cat-body">
+          <h3>Hardware &amp; tools</h3>
+          <p>Locks, hinges and handles, drills, hand tools, screws, bolts and fasteners.</p>
+        </div>
+      </div>
+      <div class="cat-card cat-more">
+        <div class="cat-body">
+          <h3>And much more</h3>
+          <ul>
+            <li>Paints and brushes</li>
+            <li>PVC and PPR pipes</li>
+            <li>Water tanks and pumps</li>
+            <li>Extension boards and UPS items</li>
+            <li>Kitchen and bath accessories</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="counter">
+  <div class="wrap">
+    <p class="sec-eyebrow">Popular at the counter</p>
+    <h2>What people come in for</h2>
+    <div class="counter-grid">
+      <div class="counter-col">
+        <h3><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span> Electrical</h3>
+        <ul>
+          <li>Copper wire and flexible cable by the coil or by the metre</li>
+          <li>Switches, sockets and distribution boards</li>
+          <li>LED bulbs, battens, downlights and ceiling fans</li>
+          <li>Circuit breakers, changeovers and stabilisers</li>
+        </ul>
+      </div>
+      <div class="counter-col">
+        <h3><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 1 1-13 0C5.5 9.7 12 2.7 12 2.7z"/></svg></span> Sanitary</h3>
+        <ul>
+          <li>Mixer faucets, showers and health faucets</li>
+          <li>Basins, commodes and concealed tanks</li>
+          <li>PPR and PVC pipes with full fitting ranges</li>
+          <li>Floor drains, traps and bathroom accessories</li>
+        </ul>
+      </div>
+      <div class="counter-col">
+        <h3><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M21.7 6.3a5.5 5.5 0 0 1-7.1 5.2L7 19.1a2.1 2.1 0 0 1-3-3l7.6-7.6A5.5 5.5 0 0 1 17 1.4l-2.8 2.8 2.4 2.4 2.8-2.8c.9.6 1.7 1.4 2.3 2.5z"/></svg></span> Hardware &amp; tools</h3>
+        <ul>
+          <li>Door locks, handles, hinges and tower bolts</li>
+          <li>Drills, grinders and everyday hand tools</li>
+          <li>Screws, wall plugs, nails and fasteners</li>
+          <li>Tapes, levels, cutters and safety gear</li>
+        </ul>
+      </div>
+    </div>
+    <div class="counter-note">
+      <p>Need a full list priced for a project?<span>Send the list on WhatsApp and we will reply with availability.</span></p>
+      <a class="btn btn-wa" href="https://wa.me/923426008700?text=Assalamualaikum%2C%20please%20check%20availability%20for%20my%20list." target="_blank" rel="noopener">Send your list</a>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <p class="sec-eyebrow">Why shop with us</p>
+    <h2>A counter you can rely on</h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9.5 12 3l9 6.5V21a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1V9.5z"/></svg></div>
+        <h3>One roof, three trades</h3>
+        <p>Electrical, sanitary and hardware together, so one trip covers the whole job.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Genuine quality</h3>
+        <p>We stock goods we would fit in our own homes, and we tell you plainly what suits your budget.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></div>
+        <h3>Honest guidance</h3>
+        <p>Not sure which size or fitting you need? Ask us. A photo on WhatsApp is enough.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Open every day</h3>
+        <p>Morning to night, seven days a week, in the heart of Farooqia Market, F-7.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <p class="sec-eyebrow">Visit us</p>
+    <h2>Find the shop</h2>
+    <p class="sec-sub">Walk in any day of the week, or message us first and your items will be kept ready at the counter.</p>
+    <div class="visit-grid">
+      <div class="visit-card">
+        <p class="label">Address</p>
+        <p class="value">Shop 4, Block 5, Mehmood Plaza</p>
+        <p class="hint">Farooqia Market, F-7, Islamabad</p>
+      </div>
+      <div class="visit-card">
+        <p class="label">Opening hours</p>
+        <p class="value">9:00 AM to 9:30 PM</p>
+        <p class="hint">Open daily, including weekends</p>
+      </div>
+      <div class="visit-card">
+        <p class="label">Call or WhatsApp</p>
+        <p class="value">0342 6008700</p>
+        <p class="hint">Send your list, ask a price, or check stock</p>
+      </div>
+    </div>
+    <div class="visit-cta">
+      <a class="btn btn-wa-lg" href="https://wa.me/923426008700?text=Assalamualaikum%2C%20I%20need%20some%20items%20from%20your%20shop." target="_blank" rel="noopener">Message on WhatsApp</a>
+      <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Muddasir%27s+Electric+Sanitary+Hardware+Store+Farooqia+Market+F-7+Islamabad" target="_blank" rel="noopener">Get directions</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-name">Muddasir's Electric, Sanitary &amp; Hardware Store</p>
+    <p>Shop 4, Block 5, Mehmood Plaza, Farooqia Market, F-7, Islamabad<br>
+    Open daily 9:00 AM to 9:30 PM · <a href="tel:+923426008700">0342 6008700</a></p>
+    <p class="sample-note">Sample website prepared by <a href="https://esystum.com" target="_blank" rel="noopener">eSYSTUM</a>. Demonstration content: images and product details are illustrative, please confirm availability and prices with the shop.</p>
+  </div>
+</footer>
+
+<div class="sticky-wa">
+  <a class="btn btn-wa" href="https://wa.me/923426008700?text=Assalamualaikum%2C%20I%20need%20some%20items%20from%20your%20shop." target="_blank" rel="noopener">Order on WhatsApp</a>
+  <a class="btn-call2" href="tel:+923426008700" aria-label="Call the shop">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.6 15.6 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1l-2.22 2.2z"/></svg>
+  </a>
+</div>
+
+</body>
+</html>
