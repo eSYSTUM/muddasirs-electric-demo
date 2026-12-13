@@ -160,6 +160,15 @@ footer.site a:hover{color:var(--gold)}
 .bottom-nav a .ic{font-size:20px}
 .bottom-nav a.active{color:var(--green)}
 .bottom-nav .cart-count{top:-2px;right:calc(50% - 22px)}
+.buy-bar{position:fixed;left:0;right:0;bottom:64px;z-index:55;background:#fff;
+  border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;
+  padding:10px 14px;box-shadow:0 -6px 20px rgba(11,61,46,.08)}
+.buy-bar .btn{flex:1;padding:12px 10px}
+.buy-bar-price{display:flex;flex-direction:column;line-height:1.15}
+.buy-bar-price b{color:var(--green);font-size:17px}
+.buy-bar-price span{color:var(--muted);font-size:12px;text-decoration:line-through}
+@media(min-width:760px){.buy-bar{display:none}}
+@media(max-width:759px){body:has(.buy-bar){padding-bottom:150px}.toast{bottom:150px}}
 .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);background:var(--green);
   color:#fff;padding:13px 22px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;
   transition:.3s;z-index:90;box-shadow:var(--shadow);max-width:92vw;text-align:center}

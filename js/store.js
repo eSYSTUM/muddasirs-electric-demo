@@ -70,15 +70,20 @@
     toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2400);
   }
 
+  function productURL(p) {
+    var builtIn = (window.ME_PRODUCTS || []).some(function (x) { return x.slug === p.slug; });
+    return base + (builtIn ? "product/" + p.slug + ".html"
+                           : "product.html?slug=" + encodeURIComponent(p.slug));
+  }
   function cardHTML(p) {
     var off = offPct(p);
     return '<article class="card">' +
-      '<a class="thumb" href="' + base + 'product/' + p.slug + '.html">' +
+      '<a class="thumb" href="' + productURL(p) + '">' +
       (off ? '<span class="badge-off">-' + off + '%</span>' : '') +
       '<span class="badge-stock">In stock</span>' +
       '<img src="' + base + p.img + '" alt="' + p.name + '" loading="lazy"></a>' +
       '<div class="body"><span class="cat">' + p.category + '</span>' +
-      '<h3><a href="' + base + 'product/' + p.slug + '.html">' + p.name + '</a></h3>' +
+      '<h3><a href="' + productURL(p) + '">' + p.name + '</a></h3>' +
       '<div class="price-row"><span class="price">' + money(p.price) + '</span>' +
       (p.was ? '<span class="was">' + money(p.was) + '</span>' : '') + '</div>' +
       '<button class="btn btn-green add" data-add="' + p.slug + '">Add to Cart</button>' +
@@ -110,6 +115,9 @@
     if (new URLSearchParams(location.search).get("deals")) {
       state.sort = "discount";
       if (sortSel) sortSel.value = "discount";
+      var title = document.querySelector("[data-listing-title]");
+      if (title) title.textContent = "Hot Deals";
+      document.title = "Hot Deals | Muddasir's Electric Online Store";
     }
     var priceSel = document.querySelector("[data-price]");
     var countEl = document.querySelector("[data-count]");
@@ -174,22 +182,30 @@
         qtyInput.value = v;
       });
     });
-    var addBtn = root.querySelector("[data-add-product]");
-    if (addBtn) addBtn.addEventListener("click", function () {
-      addToCart(slug, variant, Number(qtyInput.value || 1));
+    function qty() {
+      var v = parseInt(qtyInput.value, 10);
+      if (isNaN(v) || v < 1) v = 1;
+      if (v > 99) v = 99;
+      qtyInput.value = v;
+      return v;
+    }
+    document.querySelectorAll("[data-add-product]").forEach(function (b) {
+      b.addEventListener("click", function () { addToCart(slug, variant, qty()); });
     });
-    var buyBtn = root.querySelector("[data-buy-now]");
-    if (buyBtn) buyBtn.addEventListener("click", function () {
-      addToCart(slug, variant, Number(qtyInput.value || 1));
-      location.href = base + "checkout.html";
+    document.querySelectorAll("[data-buy-now]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        addToCart(slug, variant, qty());
+        location.href = base + "checkout.html";
+      });
     });
-    var waBtn = root.querySelector("[data-wa-product]");
-    if (waBtn) waBtn.addEventListener("click", function () {
-      var p = findProduct(slug);
-      var msg = "Assalam-o-Alaikum! I want to order:\n" + p.name +
-        (variant ? " (" + variant + ")" : "") + " x " + (qtyInput.value || 1) +
-        "\nPrice: " + money(p.price) + "\nPlease confirm availability and delivery.";
-      window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg), "_blank");
+    document.querySelectorAll("[data-wa-product]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var p = findProduct(slug);
+        var msg = "Assalam-o-Alaikum! I want to order:\n" + p.name +
+          (variant ? " (" + variant + ")" : "") + " x " + qty() +
+          "\nPrice: " + money(p.price) + "\nPlease confirm availability and delivery.";
+        window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg), "_blank");
+      });
     });
     /* Related products */
     var rel = document.querySelector("[data-related]");
@@ -274,6 +290,13 @@
   function initCheckout() {
     var form = document.querySelector("[data-checkout]");
     if (!form) return;
+    if (!cartLines().length) {
+      document.querySelector("[data-checkout-wrap]").innerHTML =
+        '<div class="panel empty"><div class="big">🛒</div><h3>Your cart is empty</h3>' +
+        '<p>Add something from the shop first, then come back to checkout.</p><br>' +
+        '<a class="btn btn-gold" href="' + base + 'shop.html">Shop Now</a></div>';
+      return;
+    }
     var linesBox = document.querySelector("[data-checkout-lines]");
     function renderSummary() {
       var lines = cartLines();
@@ -310,6 +333,12 @@
       var lines = cartLines();
       if (!lines.length) { toast("Your cart is empty"); return; }
       var fd = new FormData(form);
+      var phoneDigits = String(fd.get("phone") || "").replace(/[^0-9]/g, "");
+      if (!/^03\d{9}$/.test(phoneDigits) && !/^923\d{9}$/.test(phoneDigits)) {
+        toast("Please enter a valid mobile number, like 0300 1234567");
+        form.querySelector("[name=phone]").focus();
+        return;
+      }
       var sums = renderSummary();
       var order = {
         id: "ME-" + Math.floor(1000 + Math.random() * 9000),
@@ -438,6 +467,8 @@
     function fillForm(p) {
       if (!p || !form) return;
       editingSlug = p.slug;
+      var addTab = root.querySelector("[data-admin-tab='add']");
+      if (addTab) addTab.click();
       form.name.value = p.name;
       form.category.value = p.category;
       form.price.value = p.price;
@@ -476,9 +507,67 @@
     });
   }
 
+  /* Dynamic product page for products added in the admin demo */
+  function initDynamicProduct() {
+    var root = document.querySelector("[data-dynamic-product]");
+    if (!root) return;
+    var slug = new URLSearchParams(location.search).get("slug") || "";
+    var p = findProduct(slug);
+    if (!p) {
+      root.innerHTML = '<div class="panel empty"><div class="big">🔍</div>' +
+        '<h3>Product not found</h3><p>It may have been removed from the shop.</p><br>' +
+        '<a class="btn btn-gold" href="' + base + 'shop.html">Back to Shop</a></div>';
+      return;
+    }
+    document.title = p.name + " | Muddasir's Electric";
+    var off = offPct(p);
+    var variants = (p.variants || []).length
+      ? '<p class="opt-label">Choose an option</p><div class="chips">' +
+        p.variants.map(function (v) {
+          return '<button class="chip" data-variant="' + v + '">' + v + "</button>";
+        }).join("") + "</div>"
+      : "";
+    var feats = (p.features || []).length
+      ? '<div class="spec"><h3>Key features</h3><ul>' +
+        p.features.map(function (f) { return "<li>" + f + "</li>"; }).join("") + "</ul></div>"
+      : "";
+    root.innerHTML =
+      '<p class="crumbs"><a href="' + base + 'index.html">Home</a> / ' +
+      '<a href="' + base + 'shop.html">Shop</a> / ' + p.name + "</p>" +
+      '<div class="pd" data-product="' + p.slug + '">' +
+      '<div class="pd-gallery"><img src="' + base + p.img + '" alt="' + p.name + '"></div>' +
+      "<div>" +
+      '<span class="cat" style="font-size:11px;font-weight:800;letter-spacing:.1em;' +
+      'text-transform:uppercase;color:var(--gold2)">' + p.category + "</span>" +
+      "<h1>" + p.name + "</h1>" +
+      '<div class="price-row"><span class="price">' + money(p.price) + "</span>" +
+      (p.was ? '<span class="was">' + money(p.was) + "</span>" : "") +
+      (off ? '<span class="badge-off" style="position:static">Save ' + off + "%</span>" : "") +
+      "</div>" +
+      (p.was ? '<p class="save-line">You save ' + money(p.was - p.price) +
+        " · In stock at F-7 shop</p>" : "") +
+      '<p class="desc">' + (p.desc || "") + "</p>" + variants +
+      '<p class="opt-label">Quantity</p>' +
+      '<span class="qty"><button data-qty-btn="-1" aria-label="Decrease">−</button>' +
+      '<input data-qty value="1" inputmode="numeric" aria-label="Quantity">' +
+      '<button data-qty-btn="1" aria-label="Increase">+</button></span>' +
+      '<div class="pd-actions">' +
+      '<button class="btn btn-green" data-add-product>Add to Cart</button>' +
+      '<button class="btn btn-gold" data-buy-now>Buy Now</button>' +
+      '<button class="btn btn-wa" data-wa-product>Order on WhatsApp</button>' +
+      "</div>" + feats + "</div></div>" +
+      '<section class="block"><div class="sec-head"><div><h2>You may also need</h2></div></div>' +
+      '<div class="grid" data-related></div></section>' +
+      '<div class="buy-bar"><div class="buy-bar-price"><b>' + money(p.price) + "</b>" +
+      (p.was ? "<span>" + money(p.was) + "</span>" : "") + "</div>" +
+      '<button class="btn btn-green" data-add-product>Add to Cart</button>' +
+      '<button class="btn btn-wa" data-wa-product>WhatsApp</button></div>';
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     paintCartCount();
     initListing();
+    initDynamicProduct();
     initProduct();
     initCart();
     initCheckout();
