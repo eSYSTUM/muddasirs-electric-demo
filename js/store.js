@@ -557,11 +557,7 @@
       '<button class="btn btn-wa" data-wa-product>Order on WhatsApp</button>' +
       "</div>" + feats + "</div></div>" +
       '<section class="block"><div class="sec-head"><div><h2>You may also need</h2></div></div>' +
-      '<div class="grid" data-related></div></section>' +
-      '<div class="buy-bar"><div class="buy-bar-price"><b>' + money(p.price) + "</b>" +
-      (p.was ? "<span>" + money(p.was) + "</span>" : "") + "</div>" +
-      '<button class="btn btn-green" data-add-product>Add to Cart</button>' +
-      '<button class="btn btn-wa" data-wa-product>WhatsApp</button></div>';
+      '<div class="grid" data-related></div></section>';
   }
 
   document.addEventListener("DOMContentLoaded", function () {
