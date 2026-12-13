@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /cart.html
+Disallow: /checkout.html
+Sitemap: https://esystum.github.io/muddasirs-electric-demo/sitemap.xml

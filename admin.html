@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop Admin Demo | Muddasir&#x27;s Electric</title>
+<meta name="description" content="Demo admin panel for the Muddasir&#x27;s Electric online store: manage products, prices and orders.">
+<link rel="canonical" href="https://esystum.github.io/muddasirs-electric-demo/admin.html">
+<meta property="og:title" content="Shop Admin Demo | Muddasir&#x27;s Electric">
+<meta property="og:description" content="Demo admin panel for the Muddasir&#x27;s Electric online store: manage products, prices and orders.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://esystum.github.io/muddasirs-electric-demo/img/hero.webp">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230b3d2e'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='%23c79a32' font-family='sans-serif' font-weight='bold'>M</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body data-base="">
+<div class="topbar">Free delivery in Islamabad &amp; Rawalpindi on orders over <b>Rs 10,000</b> · Cash on Delivery available</div>
+<header class="site"><div class="wrap">
+  <div class="header-in">
+    <a class="logo" href="index.html"><span class="logo-mark">M</span>
+      <span>Muddasir's<small>Electric · Sanitary · Hardware</small></span></a>
+    <form class="searchbox" data-search role="search">
+      <input type="search" placeholder="Search fans, mixers, locks, drills..." aria-label="Search products">
+      <button type="submit" aria-label="Search">Search</button>
+    </form>
+    <div class="header-actions">
+      <a class="icon-btn" href="admin.html" title="Shop admin demo" aria-label="Admin demo">⚙️</a>
+      <a class="icon-btn" href="cart.html" title="Cart" aria-label="Cart">🛒<span class="cart-count" data-cart-count style="display:none">0</span></a>
+    </div>
+  </div>
+  <nav class="cats" aria-label="Categories">
+    <a href="shop.html" class="">All Products</a><a href="electrical.html" class="">Electrical</a><a href="sanitary.html" class="">Sanitary</a><a href="hardware.html" class="">Hardware</a><a href="tools-lighting.html" class="">Tools &amp; Lighting</a>
+    <a href="shop.html?deals=1">Hot Deals</a>
+  </nav>
+</div></header>
+<main class="wrap">
+
+<p class="crumbs"><a href="index.html">Home</a> / Shop Admin</p>
+<section class="block" style="margin-top:8px" data-admin>
+  <div class="sec-head"><div><h2>Shop Admin</h2>
+    <p>This is how the shop owner manages the store: products, prices and orders, all in one place.</p></div></div>
+  <div class="panel" data-admin-login style="max-width:440px;margin:0 auto">
+    <h3>Owner Login (Demo)</h3>
+    <form data-login-form>
+      <div class="field"><label>Email</label><input type="email" value="owner@muddasirselectric.pk" required></div>
+      <div class="field"><label>Password</label><input type="password" value="demo-password" required></div>
+      <button class="btn btn-green btn-block" type="submit">Enter Admin Panel</button>
+      <p style="font-size:13px;color:var(--muted);margin-top:12px;text-align:center">
+        Demo login. In the live store this is protected by the owner's own password.</p>
+    </form></div>
+  <div data-admin-dash style="display:none">
+    <div class="stat-grid">
+      <div class="stat"><b data-stat-products>0</b><span>Products</span></div>
+      <div class="stat"><b data-stat-orders>0</b><span>Total Orders</span></div>
+      <div class="stat"><b data-stat-new>0</b><span>New Orders</span></div>
+      <div class="stat"><b data-stat-revenue>Rs 0</b><span>Sales Value</span></div>
+    </div>
+    <div class="admin-bar">
+      <button class="chip active" data-admin-tab="orders">Orders</button>
+      <button class="chip" data-admin-tab="products">Products</button>
+      <button class="chip" data-admin-tab="add">Add / Edit Product</button>
+      <button class="chip" data-admin-reset>Restore Sample Catalogue</button>
+    </div>
+    <div class="panel" data-admin-panel="orders"><h3>Orders</h3>
+      <p style="font-size:13.5px;color:var(--muted);margin-bottom:12px">Orders placed in this demo store appear here
+      at the top, above the sample orders. In the live store every website order lands here instantly,
+      with the customer's name, number and payment method.</p>
+      <div class="scroll-x"><table><thead><tr><th>Order</th><th>Customer</th><th>Items</th>
+      <th>Payment</th><th>Total</th><th>Status</th></tr></thead>
+      <tbody data-orders-body></tbody></table></div></div>
+    <div class="panel" data-admin-panel="products" style="display:none"><h3>Products</h3>
+      <p style="font-size:13.5px;color:var(--muted);margin-bottom:12px">Edit any price or name, or delete a product.
+      Changes show in the shop immediately in this demo.</p>
+      <div class="scroll-x"><table><thead><tr><th></th><th>Product</th><th>Category</th>
+      <th>Price</th><th>Actions</th></tr></thead>
+      <tbody data-products-body></tbody></table></div></div>
+    <div class="panel" data-admin-panel="add" style="display:none">
+      <form data-product-form><h3 data-form-title>Add a new product</h3>
+        <div class="field"><label>Product name</label>
+          <input name="name" required placeholder="e.g. LED Bulb 12W Pack of 4"></div>
+        <div class="field"><label>Category</label><select name="category"><option>Electrical</option><option>Sanitary</option><option>Hardware</option><option>Tools &amp; Lighting</option></select></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="field"><label>Price (Rs)</label><input name="price" type="number" min="1" required></div>
+          <div class="field"><label>Old price (Rs, optional)</label><input name="was" type="number" min="0"></div>
+        </div>
+        <div class="field"><label>Product photo</label><select name="img"><option value="img/led-panel-light.webp">LED Panel Light 18W Square</option><option value="img/ceiling-fan.webp">Ceiling Fan 56 inch BLDC Energy Saver</option><option value="img/copper-wire.webp">Copper Wire 3/29 Coil 90 Metres</option><option value="img/switch-socket.webp">Switch and Socket Plate Modular</option><option value="img/basin-mixer.webp">Basin Mixer Tap Chrome</option><option value="img/rain-shower.webp">Rain Shower Head with Arm</option><option value="img/wash-basin.webp">Ceramic Wash Basin Counter Top</option><option value="img/health-faucet.webp">Health Faucet with Hose Chrome</option><option value="img/door-handle-brass.webp">Brass Door Handle Set Classic</option><option value="img/padlock.webp">Padlock Heavy Duty 70mm</option><option value="img/door-lock-black.webp">Door Lock Set Matte Black Modern</option><option value="img/cordless-drill.webp">Cordless Drill Driver 21V</option><option value="img/led-bulb.webp">LED Filament Bulb 6W Warm</option><option value="img/tool-kit.webp">Tool Kit 128 Pieces Home Set</option><option value="img/emergency-lantern.webp">Rechargeable Emergency Lantern</option></select>
+          <p style="font-size:12.5px;color:var(--muted);margin-top:5px">In the live store the owner uploads a photo
+          from the phone. Here, pick a sample photo.</p></div>
+        <div class="field"><label>Description</label>
+          <textarea name="desc" rows="3" placeholder="What is it, who is it for, why buy it from us?"></textarea></div>
+        <button class="btn btn-gold" type="submit">Save Product</button>
+        <a class="btn btn-outline" href="shop.html">View in Shop</a>
+      </form></div>
+  </div>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-grid">
+    <div><h4>Muddasir's Electric</h4>
+      <p style="font-size:14px">Sanitary &amp; Hardware Store<br>
+      Shop 4, Block 5, Mehmood Plaza,<br>Farooqia Market, F-7, Islamabad</p></div>
+    <div><h4>Shop</h4><a href="electrical.html">Electrical</a><a href="sanitary.html">Sanitary</a><a href="hardware.html">Hardware</a><a href="tools-lighting.html">Tools &amp; Lighting</a><a href="shop.html">All Products</a></div>
+    <div><h4>Help</h4>
+      <a href="cart.html">Your Cart</a>
+      <a href="checkout.html">Checkout</a>
+      <a href="search.html">Search Products</a>
+      <a href="admin.html">Shop Admin (Demo)</a></div>
+    <div><h4>Contact</h4>
+      <a href="https://wa.me/923426008700" target="_blank" rel="noopener">WhatsApp: 0342 6008700</a>
+      <a href="tel:+923426008700">Call: 0342 6008700</a>
+      <p style="font-size:14px;padding-top:4px">Open daily<br>9:00 AM to 9:30 PM</p></div>
+  </div>
+  <p class="sample-note">Sample online store prepared by eSYSTUM for demonstration. Products, prices and
+  payment details shown are sample content. Please confirm availability and prices with the shop.</p>
+</div></footer>
+<nav class="bottom-nav" aria-label="Mobile">
+  <a href="index.html"><span class="ic">🏠</span>Home</a>
+  <a href="shop.html"><span class="ic">🛍️</span>Shop</a>
+  <a href="search.html"><span class="ic">🔍</span>Search</a>
+  <a href="cart.html"><span class="ic">🛒</span>Cart<span class="cart-count" data-cart-count style="display:none">0</span></a>
+  <a href="https://wa.me/923426008700" target="_blank" rel="noopener"><span class="ic">💬</span>WhatsApp</a>
+</nav>
+<script src="js/products.js"></script>
+<script src="js/store.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | Muddasir&#x27;s Electric</title>
+<meta name="description" content="Checkout with Cash on Delivery, bank transfer or JazzCash at Muddasir&#x27;s Electric online store.">
+<link rel="canonical" href="https://esystum.github.io/muddasirs-electric-demo/checkout.html">
+<meta property="og:title" content="Checkout | Muddasir&#x27;s Electric">
+<meta property="og:description" content="Checkout with Cash on Delivery, bank transfer or JazzCash at Muddasir&#x27;s Electric online store.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://esystum.github.io/muddasirs-electric-demo/img/hero.webp">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230b3d2e'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='%23c79a32' font-family='sans-serif' font-weight='bold'>M</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body data-base="">
+<div class="topbar">Free delivery in Islamabad &amp; Rawalpindi on orders over <b>Rs 10,000</b> · Cash on Delivery available</div>
+<header class="site"><div class="wrap">
+  <div class="header-in">
+    <a class="logo" href="index.html"><span class="logo-mark">M</span>
+      <span>Muddasir's<small>Electric · Sanitary · Hardware</small></span></a>
+    <form class="searchbox" data-search role="search">
+      <input type="search" placeholder="Search fans, mixers, locks, drills..." aria-label="Search products">
+      <button type="submit" aria-label="Search">Search</button>
+    </form>
+    <div class="header-actions">
+      <a class="icon-btn" href="admin.html" title="Shop admin demo" aria-label="Admin demo">⚙️</a>
+      <a class="icon-btn" href="cart.html" title="Cart" aria-label="Cart">🛒<span class="cart-count" data-cart-count style="display:none">0</span></a>
+    </div>
+  </div>
+  <nav class="cats" aria-label="Categories">
+    <a href="shop.html" class="">All Products</a><a href="electrical.html" class="">Electrical</a><a href="sanitary.html" class="">Sanitary</a><a href="hardware.html" class="">Hardware</a><a href="tools-lighting.html" class="">Tools &amp; Lighting</a>
+    <a href="shop.html?deals=1">Hot Deals</a>
+  </nav>
+</div></header>
+<main class="wrap">
+
+<p class="crumbs"><a href="index.html">Home</a> / <a href="cart.html">Cart</a> / Checkout</p>
+<section class="block" style="margin-top:8px"><div class="sec-head"><div>
+  <h2>Checkout</h2><p>Fill in your details and choose how to pay. We call to confirm every order.</p></div></div>
+  <div data-checkout-wrap><div class="layout-2">
+  <form data-checkout>
+    <div class="panel"><h3>Delivery Details</h3>
+      <div class="field"><label for="name">Full name</label>
+        <input id="name" name="name" required placeholder="e.g. Muhammad Ahmed"></div>
+      <div class="field"><label for="phone">Mobile number (WhatsApp)</label>
+        <input id="phone" name="phone" required inputmode="tel" placeholder="03XX XXXXXXX"></div>
+      <div class="field"><label for="address">Complete address</label>
+        <textarea id="address" name="address" required rows="2" placeholder="House, street, sector / area"></textarea></div>
+      <div class="field"><label for="city">City</label>
+        <input id="city" name="city" required value="Islamabad"></div>
+      <div class="field"><label for="notes">Order notes (optional)</label>
+        <input id="notes" name="notes" placeholder="Anything we should know?"></div>
+    </div>
+    <div class="panel"><h3>Payment Method</h3>
+      <label class="pay-opt sel"><input type="radio" name="payment" value="cod" checked>
+        <span><b>Cash on Delivery</b><span>Pay in cash when your order arrives at your door.</span></span></label>
+      <label class="pay-opt"><input type="radio" name="payment" value="bank">
+        <span><b>Bank Transfer</b><span>Transfer to our bank account, then share the screenshot on WhatsApp.</span></span></label>
+      <div class="pay-detail" data-pay-detail="bank">
+        <b>Bank:</b> Meezan Bank (sample details)<br>
+        <b>Account title:</b> Muddasir's Electric<br>
+        <b>IBAN:</b> PK00 MEZN 0000 0000 0000 0000<br>
+        <span style="color:var(--muted)">Sample account shown for this demo store. The real account details appear here in the live store.</span></div>
+      <label class="pay-opt"><input type="radio" name="payment" value="jazzcash">
+        <span><b>JazzCash</b><span>Send payment to our JazzCash number and share the screenshot on WhatsApp.</span></span></label>
+      <div class="pay-detail" data-pay-detail="jazzcash">
+        <b>JazzCash number:</b> 0342 6008700<br>
+        <b>Account title:</b> Muddasir's Electric (sample)<br>
+        <span style="color:var(--muted)">After payment, send the screenshot on WhatsApp so we dispatch quickly.</span></div>
+      <button class="btn btn-gold btn-block" type="submit" style="margin-top:8px">Place Order</button>
+      <p style="font-size:13px;color:var(--muted);margin-top:12px;text-align:center">
+        Prefer to talk first? <a href="https://wa.me/923426008700" target="_blank" rel="noopener"
+        style="color:var(--gold2);font-weight:800">Order on WhatsApp instead</a></p>
+    </div>
+  </form>
+  <aside class="summary"><h3>Your Order</h3>
+    <div data-checkout-lines></div>
+    <div class="sum-row"><span>Subtotal</span><b data-subtotal>Rs 0</b></div>
+    <div class="sum-row"><span>Delivery</span><b data-delivery>Rs 0</b></div>
+    <div class="sum-row total"><span>Total</span><span data-total>Rs 0</span></div>
+    <p style="font-size:13px;color:var(--muted);margin-top:10px">Delivery Rs 300 in Islamabad &amp; Rawalpindi,
+    free over Rs 10,000. Other cities Rs 500.</p>
+  </aside>
+  </div></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-grid">
+    <div><h4>Muddasir's Electric</h4>
+      <p style="font-size:14px">Sanitary &amp; Hardware Store<br>
+      Shop 4, Block 5, Mehmood Plaza,<br>Farooqia Market, F-7, Islamabad</p></div>
+    <div><h4>Shop</h4><a href="electrical.html">Electrical</a><a href="sanitary.html">Sanitary</a><a href="hardware.html">Hardware</a><a href="tools-lighting.html">Tools &amp; Lighting</a><a href="shop.html">All Products</a></div>
+    <div><h4>Help</h4>
+      <a href="cart.html">Your Cart</a>
+      <a href="checkout.html">Checkout</a>
+      <a href="search.html">Search Products</a>
+      <a href="admin.html">Shop Admin (Demo)</a></div>
+    <div><h4>Contact</h4>
+      <a href="https://wa.me/923426008700" target="_blank" rel="noopener">WhatsApp: 0342 6008700</a>
+      <a href="tel:+923426008700">Call: 0342 6008700</a>
+      <p style="font-size:14px;padding-top:4px">Open daily<br>9:00 AM to 9:30 PM</p></div>
+  </div>
+  <p class="sample-note">Sample online store prepared by eSYSTUM for demonstration. Products, prices and
+  payment details shown are sample content. Please confirm availability and prices with the shop.</p>
+</div></footer>
+<nav class="bottom-nav" aria-label="Mobile">
+  <a href="index.html"><span class="ic">🏠</span>Home</a>
+  <a href="shop.html"><span class="ic">🛍️</span>Shop</a>
+  <a href="search.html"><span class="ic">🔍</span>Search</a>
+  <a href="cart.html"><span class="ic">🛒</span>Cart<span class="cart-count" data-cart-count style="display:none">0</span></a>
+  <a href="https://wa.me/923426008700" target="_blank" rel="noopener"><span class="ic">💬</span>WhatsApp</a>
+</nav>
+<script src="js/products.js"></script>
+<script src="js/store.js"></script>
+</body>
+</html>
